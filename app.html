@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brazil – The Best Parts</title>
+<style>
+*{box-sizing:border-box}body{background:#eff6ee;color:#103e37;font:1.05rem/1.55 Arial;margin:0}main{width:min(92%,920px);margin:30px auto}nav,form,.tools{display:flex;gap:15px;flex-wrap:wrap;align-items:end}nav{justify-content:space-between}a{color:inherit}header{background:#094c40;color:white;padding:35px 6%;margin-top:26px;border-radius:20px 20px 0 0}h1,h2{font:normal clamp(2.3rem,6vw,4.4rem) Georgia;letter-spacing:-.04em;margin:0}h1 i{color:#ffda71}h2{font-size:2rem}form,section{background:white;padding:30px 6%}form{border-radius:0 0 20px 20px}label{font-weight:bold;flex:1;min-width:135px}select,button{font:inherit;color:inherit;padding:11px;border-radius:7px;border:1px solid #8daaa0;background:white;cursor:pointer}select{display:block;width:100%;margin-top:6px}button{font-weight:bold;background:#ffda71;border-color:transparent}button:hover{background:#ffe8a8}section{border-radius:20px;margin-top:20px}article{border-top:1px solid #ccddd5;padding:18px 0}summary{cursor:pointer;color:#096555}article p{margin:6px 0 10px}.tools{margin-top:18px}.tools button{background:#0b5749;color:white}.tools button:hover{background:#163e35}input{accent-color:#095648;width:18px;height:18px}progress{width:100%;accent-color:#0b5749}#status{margin-top:14px} @media print{form,nav,.tools{display:none}header,h1 i{color:black}}
+</style></head>
+<body><main><nav><a href="scratch.html">Brazil guide</a><a href="index.html">Jay’s portfolio</a></nav>
+<header><h1>Brazil <i>– The Best Parts</i></h1>Build a day-by-day itinerary with a Portuguese phrase for every stop.</header>
+<form id="options"><label>City<select id="city"><option>Curitiba</option><option>Rio de Janeiro</option><option>Salvador</option></select></label>
+<label>Start with<select id="theme"><option>Nature</option><option>Food</option><option>Culture</option></select></label>
+<label>Length<select id="days"><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option></select></label><button>Build trip</button></form>
+<section><div id="plan" aria-live="polite"></div><div class="tools"><button id="swap">Swap stops</button><button id="save">Download plan</button><button onclick="window.print()">Print</button></div><div id="status" role="status"></div></section></main>
+<script>
+const trips=[
+[['Walk through Jardim Botânico and sketch the glasshouse.','Watch the sunset over the lake at Parque Tanguá.'],['Try pão de queijo at Mercado Municipal.','Share a plate of handmade pasta in Santa Felicidade.'],['Explore the galleries at Museu Oscar Niemeyer.','Follow the historic streets around Largo da Ordem.']],
+[['Take the cable car up Sugarloaf Mountain.','Walk along Ipanema to the rocks at Arpoador.'],['Try a chilled açaí bowl near Copacabana.','Order a pastel and sugarcane juice at a street market.'],['Look for tiles from different countries on the Selarón Steps.','Explore the exhibits at Museu do Amanhã.']],
+[['Walk the waterfront near Farol da Barra.','Stroll along the sand at Porto da Barra.'],['Try an acarajé fritter in Rio Vermelho.','Share a pot of Bahian moqueca for lunch.'],['Look for colorful façades in Pelourinho.','Explore the crafts at Mercado Modelo.']]];
+const phrases=[['Onde fica a entrada?','Where is the entrance?'],['Qual é o prato da casa?','What is the house specialty?'],['Posso tirar uma foto?','May I take a photo?']];
+const byId=id=>document.getElementById(id);
+const city=byId('city'),theme=byId('theme'),days=byId('days'),plan=byId('plan');
+let version=0,lines=[];
+function build(){
+ lines=[city.value+' · '+days.selectedOptions[0].text];
+ plan.innerHTML='<h2>'+lines[0]+'</h2><p id="count"></p><progress max="'+days.value+'"></progress>';
+ for(let i=0;i<Number(days.value);i++){
+ const t=(theme.selectedIndex+i)%3,stop=trips[city.selectedIndex][t][version], [pt,en]=phrases[t],title='Day '+(i+1)+' · '+theme.options[t].text;
+ lines.push(title+'\n'+stop+'\n'+pt+' — '+en);
+ plan.insertAdjacentHTML('beforeend','<article><label><input type="checkbox"> '+title+'</label><p>'+stop+'</p><details><summary lang="pt-BR">'+pt+'</summary>'+en+'</details></article>');
+ }
+ update();byId('status').textContent='';
+}
+function update(){let n=plan.querySelectorAll(':checked').length;plan.querySelector('progress').value=n;byId('count').textContent=n===+days.value?'Parabéns! Trip complete.':n+' of '+days.value+' days complete'}
+plan.onchange=update;
+byId('options').onsubmit=e=>{e.preventDefault();version=0;build()};
+byId('options').onchange=()=>{version=0;build()};
+byId('swap').onclick=()=>{version=1-version;build()};
+byId('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='Brazil-trip.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);byId('status').textContent='Download requested for Brazil-trip.txt'};
+build();
+</script></body></html>
