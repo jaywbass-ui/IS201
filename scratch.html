@@ -1,16 +1,112 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brazil | Jay Bass</title><link rel="stylesheet" href="brazil.css"></head>
+<title>Brazil | Jay Bass</title><link rel="stylesheet" href="brazil.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+</head>
 <body id="top"><nav><a href="index.html">Jay Bass</a><a href="index.html#resume">Résumé</a><a href="app.html">Trip planner</a></nav>
 <header><div class="wrap lead"><div class="story"><small>Notes from my mission</small><h1>Brazil</h1><p>I spent nearly two years serving in Curitiba. When I tell people about Brazil, I like to start with the south, then take them up the coast to Rio.</p><a class="btn" href="#guide">Explore the guide</a></div>
 <div class="photo"><img src="portrait.webp" alt="Jay overlooking Rio de Janeiro and Sugarloaf Mountain"></div></div></header>
-<main class="wrap"><div id="guide"><small>From Curitiba to Rio</small><h2>Three ways to get to know Brazil</h2>
-<ol><li>Spend a morning in Curitiba<ul><li>Walk the paths around the glasshouse at Jardim Botânico.</li><li>Stop for a warm pão de queijo, a small Brazilian cheese bread.</li></ul></li>
-<li>Practice Portuguese over lunch<ul><li><i lang="pt-BR">O que você recomenda?</i> means “What do you recommend?”</li><li><i lang="pt-BR">A conta, por favor.</i> means “The check, please.”</li></ul></li>
-<li>See Rio from two heights<ul><li>Follow the black and white waves in the pavement along Copacabana.</li><li>Ride the cable car up Sugarloaf Mountain to see the curve of the bay.</li></ul></li></ol></div>
+<main class="wrap"><div id="guide"><small>From Curitiba to Rio</small><h2>The best three things about Brazil</h2>
+<ol>
+  <li>The people, their joy
+    <ul>
+      <li>Brazilian people are so welcoming and loving to all they meet. Ask them for directions and you may just become friends for life.</li>
+      <li>They also have the best sense of humor. They love to laugh and will certainly make you laugh as well.</li>
+    </ul>
+  </li>
+  <li>The food
+    <ul>
+      <li>I am convinced there is no better invitation in the world than to be invited to a Brazilian <i lang="pt-BR">churrasco</i>. There’s endless meat cooked right over the fire, and the only seasoning needed is salt.</li>
+      <li>Every meal is excellent and makes you feel at home. If you don’t come home loving rice, you did not spend enough time in Brazil.</li>
+    </ul>
+  </li>
+  <li>The views
+    <ul>
+      <li>Some of the best views in the world are found in Brazil. Whether it’s the view of Rio de Janeiro from the Christ the Redeemer statue, Iguaçu Falls in Paraná, or a sunset over Brazil’s rolling hills, each is sure to take your breath away.</li>
+    </ul>
+  </li>
+</ol></div>
 <div class="banner"><h2>Brazil – The Best Parts</h2><p>Pick a city, a travel style and a trip length to build your own itinerary.</p><a class="btn" href="app.html">Plan my trip</a></div>
 <div><h2>Rio from above</h2><p>Look for Sugarloaf Mountain in Expedia’s video. You can also spot it over my shoulder in the photo above.</p>
 <iframe title="Rio de Janeiro Vacation Travel Guide by Expedia" src="https://www.youtube.com/embed/ieWNzZPfZzk" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://www.youtube.com/watch?v=ieWNzZPfZzk">Watch on YouTube</a></div>
-<div><h2>Brazil’s changing population</h2><p>Explore Rafael Sandoval’s interactive population projections. Select marks in the chart to see the underlying figures.</p>
-<iframe class="viz" title="Brazilian Population Projection by Rafael Sandoval" src="https://public.tableau.com/views/BrazilianPopulationProjectionDarkMode/Dashboarddarkmode?:showVizHome=no&amp;:embed=yes&amp;:toolbar=yes" allowfullscreen></iframe><a href="https://public.tableau.com/app/profile/rafael.sandoval/viz/BrazilianPopulationProjectionDarkMode/Dashboarddarkmode">Open in Tableau Public</a></div></main>
-<footer><a href="#top">Back to top</a> · <a href="index.html">Jay’s portfolio</a></footer></body></html>
+<div id="places">
+<small>Travel guide</small>
+<h2>Seven places to visit in Brazil</h2>
+<p>Choose a star to see the landmark, or select a place below to zoom in.</p>
+<div id="brazilMap" hidden role="region" aria-label="Interactive map of seven attractions in Brazil"></div>
+<div class="mapBar"><button id="resetMap" hidden type="button">Show all seven</button><span id="mapNote" role="status">Open any destination in Google Maps.</span></div>
+<div class="spots">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=-25.6953,-54.4367" target="_blank" rel="noopener"><strong>Iguaçu Falls</strong><span>Foz do Iguaçu, Paraná</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=-25.4428,-49.2382" target="_blank" rel="noopener"><strong>Jardim Botânico</strong><span>Curitiba, Paraná</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=-22.95192,-43.21049" target="_blank" rel="noopener"><strong>Christ the Redeemer</strong><span>Rio de Janeiro</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=-22.9486,-43.1566" target="_blank" rel="noopener"><strong>Sugarloaf Mountain</strong><span>Rio de Janeiro</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=-12.97165,-38.50935" target="_blank" rel="noopener"><strong>Largo do Pelourinho</strong><span>Salvador, Bahia</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=-8.131,-34.899" target="_blank" rel="noopener"><strong>Boa Viagem Beach</strong><span>Recife, Pernambuco</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=-22.912376,-43.230320" target="_blank" rel="noopener"><strong>Maracanã Stadium</strong><span>Rio de Janeiro · Flamengo plays its home games here and has the largest fan base in Brazil.</span></a>
+</div></div>
+<div><details id="population"><summary>Explore Brazil’s population</summary><p>Explore Rafael Sandoval’s interactive population projections. Select marks in the chart to see the underlying figures.</p>
+<iframe class="viz" loading="lazy" title="Brazilian Population Projection by Rafael Sandoval" src="https://public.tableau.com/views/BrazilianPopulationProjectionDarkMode/Dashboarddarkmode?:showVizHome=no&amp;:embed=yes&amp;:toolbar=no" allowfullscreen></iframe></details></div></main>
+<footer><a href="#top">Back to top</a> · <a href="index.html">Jay’s portfolio</a></footer><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  if (!window.L) return;
+  const box = document.getElementById('brazilMap');
+  const reset = document.getElementById('resetMap');
+  const note = document.getElementById('mapNote');
+  const cards = [...document.querySelectorAll('.spots a')];
+  const points = cards.map(a => new URL(a.href).searchParams.get('query').split(',').map(Number));
+  box.hidden = reset.hidden = false;
+  const map = L.map(box, {scrollWheelZoom:false, zoomSnap:0.25, zoomAnimation:false, maxZoom:18});
+  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  tiles.on('tileerror', () => {
+    note.textContent = 'Map tiles unavailable. Open a star for a Google Maps link.';
+  });
+  function overview() {
+    map.closePopup();
+    map.fitBounds(points, {padding:[42,50],animate:false});
+    note.textContent = 'Select a star for a Google Maps link.';
+    cards.forEach(a => a.removeAttribute('aria-current'));
+  }
+  overview();
+  const markers = points.map((point,i) => {
+    const card = cards[i], title = card.querySelector('strong').textContent;
+    const icon = L.divIcon({className:'goldStar',iconSize:[36,36],popupAnchor:[0,-18],
+      html:'<svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 2 25 14 38 15 28 24 31 37 20 30 9 37 12 24 2 15 15 14Z" fill="#ffda47" stroke="#063d32" stroke-width="2.8" stroke-linejoin="round"/></svg>'});
+    const marker = L.marker(point,{icon,title}).addTo(map);
+    marker.getElement().setAttribute('aria-label',title);
+    marker.bindPopup('<strong>'+title+'</strong><br>'+card.lastElementChild.textContent+'<br><a target="_blank" rel="noopener" href="'+card.href+'">Open in Google Maps ↗</a>', {maxWidth:210});
+    marker.on('popupopen', () => {
+      cards.forEach(a => a.removeAttribute('aria-current'));
+      card.setAttribute('aria-current','true');
+      note.textContent = title;
+    });
+    card.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      map.setView(point,14,{animate:false});
+      marker.openPopup();
+      box.scrollIntoView({block:'center'});
+    });
+    return marker;
+  });
+  // Show the Rio stars apart at low zoom, with lines to their actual positions.
+  const rio = [2,3,6];
+  const lines = rio.map(() => L.polyline([], {color:'#094c40',weight:2,interactive:false}).addTo(map));
+  function separateRio() {
+    const [a,b,c] = rio.map(i => map.latLngToLayerPoint(points[i]));
+    const gap = Math.max(0,(46-(b.x-a.x))/2);
+    const lift = Math.max(0,44-(Math.min(a.y,b.y)-c.y));
+    const offsets = [[-gap,0],[gap,0],[0,-lift]];
+    rio.forEach((i,k) => {
+      const moved = offsets[k].some(v => v !== 0);
+      const pos = moved ? map.layerPointToLatLng([a,b,c][k].add(offsets[k])) : points[i];
+      markers[i].setLatLng(pos);
+      lines[k].setLatLngs(moved ? [points[i],pos] : []);
+    });
+  }
+  map.on('zoomend',separateRio);
+  separateRio();
+  reset.addEventListener('click',overview);
+})();
+</script></body></html>
